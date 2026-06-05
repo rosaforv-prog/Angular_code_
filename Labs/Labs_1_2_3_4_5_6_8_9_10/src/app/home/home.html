@@ -1,0 +1,92 @@
+<div class="home-container">
+  <h1>🎨 Курсы по анимации</h1>
+  <p class="subtitle">Превратите свои идеи в движущиеся картинки</p>
+  
+  <!-- ========== 1. PROPERTY BINDING ========== -->
+  <section class="demo-section">
+    <h2>📌 1. Property binding (привязка к свойству)</h2>
+    <div class="demo-box">
+      <img [src]="courseImageUrl" [width]="imageWidth" [height]="imageHeight">
+    </div>
+  </section>
+  
+  <!-- ========== 2. EVENT BINDING ========== -->
+  <section class="demo-section">
+    <h2>🖱️ 2. Event binding (привязка метода к событию)</h2>
+    <div class="demo-box">
+      <button (click)="buttonClicked()" class="btn primary">Нажми меня!</button>
+      <p *ngIf="buttonClickMessage" class="message">{{ buttonClickMessage }}</p>
+    </div>
+  </section>
+  
+  <!-- ========== 3. TWO-WAY BINDING ========== -->
+  <section class="demo-section">
+    <h2>🔄 3. Two-way binding (двусторонняя привязка)</h2>
+    <div class="demo-box">
+      <input [(ngModel)]="newComment" class="input" placeholder="Введите что-нибудь">
+      <p>Вы ввели: <strong>{{ newComment }}</strong></p>
+    </div>
+  </section>
+  
+  <!-- ========== 4. ATTRIBUTE BINDING ========== -->
+  <section class="demo-section">
+    <h2>🏷️ 4. Attribute binding (привязка к атрибуту HTML)</h2>
+    <div class="demo-box">
+      <input 
+        [placeholder]="inputPlaceholder" 
+        [maxLength]="inputMaxLength" 
+        class="input"
+      >
+      <p class="hint">Максимум символов: {{ inputMaxLength }}</p>
+    </div>
+  </section>
+  
+  <!-- ========== 5. CLASS BINDING ========== -->
+  <section class="demo-section">
+    <h2>🎨 5. Class binding (привязка к CSS классу)</h2>
+    <div class="demo-box">
+      <p [class.special]="isSpecial" class="special-demo">
+        Этот текст получает класс special, если isSpecial = true
+      </p>
+      <button (click)="toggleSpecial()" class="btn">Переключить класс special</button>
+      <p>Текущее значение isSpecial: <strong>{{ isSpecial }}</strong></p>
+    </div>
+  </section>
+  
+  <!-- ========== 6. STYLE BINDING ========== -->
+  <section class="demo-section">
+    <h2>🎨 6. Style binding (привязка к стилю)</h2>
+    <div class="demo-box">
+      <p [style.background-color]="commentBoxColor" class="style-demo">
+        Цвет фона меняется в зависимости от переменной commentBoxColor
+      </p>
+      <button (click)="changeColor()" class="btn">Сменить цвет</button>
+    </div>
+  </section>
+  
+  <!-- ========== 7. ЧАТ КОММЕНТАРИЕВ ========== -->
+  <section class="demo-section chat-section">
+    <h2>💬 7. Чат комментариев</h2>
+    <div class="chat-container">
+      <div class="add-comment">
+        <input 
+          [(ngModel)]="newComment" 
+          [placeholder]="inputPlaceholder" 
+          [maxLength]="inputMaxLength"
+          class="input"
+        >
+        <p class="hint">Максимум символов: {{ inputMaxLength }}</p>
+        <button (click)="addComment()" class="btn primary">Отправить</button>
+      </div>
+      
+      <div class="comments-list">
+        <p *ngFor="let comment of comments; index as i" class="comment-item">
+          <strong>{{ i + 1 }}.</strong> {{ comment }}
+        </p>
+        <div *ngIf="comments.length === 0" class="empty-chat">
+          <p>Нет комментариев. Будьте первым!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,101 @@
+<div class="feedback-container">
+  <h2>📝 Обратная связь</h2>
+  <p class="subtitle">NgModule-форма (шаблонная)</p>
+
+  <form #feedbackForm="ngForm" (ngSubmit)="onSubmit(feedbackForm)" class="feedback-form">
+    
+    <!-- Поле ФИО -->
+    <div class="form-group">
+      <label for="fio">ФИО *</label>
+      <input
+        id="fio"
+        name="fio"
+        type="text"
+        [(ngModel)]="model.fio"
+        #fio="ngModel"
+        required
+        minlength="3"
+        maxlength="50"
+        class="form-control"
+        [class.is-invalid]="submitted && fio.invalid"
+        placeholder="Иванов Иван Иванович"
+      >
+      <div *ngIf="submitted && fio.invalid" class="error-message">
+        <span *ngIf="fio.errors?.['required']">ФИО обязательно</span>
+        <span *ngIf="fio.errors?.['minlength']">Минимум 3 символа</span>
+        <span *ngIf="fio.errors?.['maxlength']">Максимум 50 символов</span>
+      </div>
+    </div>
+
+    <!-- Поле Телефон -->
+    <div class="form-group">
+      <label for="phone">Телефон *</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        [(ngModel)]="model.phone"
+        #phone="ngModel"
+        required
+        class="form-control"
+        [class.is-invalid]="submitted && phone.invalid"
+        placeholder="+7 (999) 123-45-67"
+      >
+      <div *ngIf="submitted && phone.invalid" class="error-message">
+        <span *ngIf="phone.errors?.['required']">Телефон обязателен</span>
+        <span *ngIf="phone.errors?.['invalidPhone']">Введите корректный номер телефона</span>
+      </div>
+      <small class="hint">Формат: +7 (999) 123-45-67</small>
+    </div>
+
+    <!-- Поле Дата -->
+    <div class="form-group">
+      <label for="date">Дата *</label>
+      <input
+        id="date"
+        name="date"
+        type="date"
+        [(ngModel)]="model.date"
+        #date="ngModel"
+        required
+        class="form-control"
+        [class.is-invalid]="submitted && date.invalid"
+      >
+      <div *ngIf="submitted && date.invalid" class="error-message">
+        <span *ngIf="date.errors?.['required']">Дата обязательна</span>
+      </div>
+    </div>
+
+    <!-- Поле Возраст (числовое) -->
+    <div class="form-group">
+      <label for="age">Возраст *</label>
+      <input
+        id="age"
+        name="age"
+        type="number"
+        [(ngModel)]="model.age"
+        #age="ngModel"
+        required
+        min="18"
+        max="100"
+        class="form-control"
+        [class.is-invalid]="submitted && age.invalid"
+        placeholder="18-100"
+      >
+      <div *ngIf="submitted && age.invalid" class="error-message">
+        <span *ngIf="age.errors?.['required']">Возраст обязателен</span>
+        <span *ngIf="age.errors?.['min']">Минимальный возраст: 18 лет</span>
+        <span *ngIf="age.errors?.['max']">Максимальный возраст: 100 лет</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">Отправить</button>
+      <button type="button" (click)="resetForm(feedbackForm)" class="btn-reset">Очистить</button>
+    </div>
+
+    <div *ngIf="submitSuccess" class="success-message">
+      ✅ Спасибо! Ваше сообщение отправлено.
+    </div>
+  </form>
+</div>

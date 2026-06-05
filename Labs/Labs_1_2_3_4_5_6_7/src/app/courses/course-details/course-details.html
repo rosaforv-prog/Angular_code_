@@ -1,0 +1,32 @@
+<div class="course-details" *ngIf="course">
+  <h3>{{ course.name }}</h3>
+  
+  <div class="action-buttons">
+    <button (click)="showDetails()" class="btn primary">Показать детали курса</button>
+  </div>
+  
+  <div class="details-panel" *ngIf="isVisible">
+    <div class="panel-header">
+      <h3>{{ course.name }}</h3>
+      <button (click)="hideDetails()" class="close-btn">✖</button>
+    </div>
+    <div class="panel-body">
+      <p><strong>Описание:</strong> {{ course.description }}</p>
+      <p><strong>Длительность:</strong> {{ course.duration }}</p>
+      <p><strong>Уровень:</strong> {{ course.level }}</p>
+      <p><strong>Цена:</strong> {{ course.price }} ₽</p>
+      <p><strong>Рейтинг:</strong> {{ course.rating }}/5</p>
+    </div>
+    <button (click)="highlightPanel()" class="btn">Подсветить панель</button>
+  </div>
+  
+  <div class="template-demo">
+    <h4>Шаблонная переменная</h4>
+    <input #userInput type="text" placeholder="Введите что-нибудь" class="template-input">
+    <button (click)="logTemplateRef(userInput)" class="btn">Отправить</button>
+  </div>
+</div>
+
+<div *ngIf="!course" class="select-hint">
+  <p>👆 Нажмите на карточку курса, чтобы увидеть детали</p>
+</div>

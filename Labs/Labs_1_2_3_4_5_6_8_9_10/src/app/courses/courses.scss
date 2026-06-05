@@ -1,0 +1,52 @@
+.courses-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  
+  h1 {
+    text-align: center;
+    color: #3f51b5;
+  }
+  
+  .subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+  }
+}
+
+.list-actions {
+  display: flex;
+  gap: 12px;
+  
+  .info-badge {
+    background: #e8f0fe;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #3f51b5;
+    
+    &.popular-count {
+      background: #fff3e0;
+      color: #ff9800;
+    }
+  }
+}
+
+.custom-header-info {
+  background: #e8f0fe;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  
+  p {
+    margin: 0;
+    color: #3f51b5;
+  }
+}
+
+.select-hint {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+}

@@ -1,0 +1,53 @@
+<div class="courses-container">
+  <h1>📚 Все курсы по анимации</h1>
+  <p class="subtitle">Выберите свой путь в мире анимации</p>
+
+  <app-course-filter
+    [categories]="categories"
+    [activeCategory]="activeCategory"
+    (categoryChange)="onCategoryChange($event)">
+  </app-course-filter>
+
+  <div [appHighlight]="'#e8f0fe'">
+    <app-course-list 
+      [courses]="filteredCourses" 
+      title="Доступные курсы"
+      (cardClick)="onCourseClick($event)">
+      
+      <div list-actions class="list-actions">
+        <span class="info-badge">Всего курсов: {{ filteredCourses.length }}</span>
+        <span class="info-badge popular-count">
+          Популярных: {{ filteredCourses.filter(c => c.isPopular).length }}
+        </span>
+      </div>
+      
+      <ng-template #customHeader>
+        <div class="custom-header-info">
+          <p>✨ Выберите курс, который подходит именно вам!</p>
+        </div>
+      </ng-template>
+    </app-course-list>
+  </div>
+
+  <!-- ИЗМЕНЕНО: filteredCourses → freeCourses -->
+  <div *appOnlyFree="freeCourses">
+    <h2 class="section-title">🎁 Бесплатные курсы</h2>
+    <app-course-list 
+      [courses]="freeCourses" 
+      title="Бесплатные курсы"
+      (cardClick)="onCourseClick($event)">
+    </app-course-list>
+  </div>
+
+  <!-- ИЗМЕНЕНО: filteredCourses → paidCourses -->
+  <div *appOnlyPaid="paidCourses">
+    <h2 class="section-title">💰 Платные курсы</h2>
+    <app-course-list 
+      [courses]="paidCourses" 
+      title="Платные курсы"
+      (cardClick)="onCourseClick($event)">
+    </app-course-list>
+  </div>
+
+  <app-course-details [course]="selectedCourse"></app-course-details>
+</div>

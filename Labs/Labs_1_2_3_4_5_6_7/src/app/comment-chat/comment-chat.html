@@ -1,0 +1,39 @@
+<div class="chat-container">
+  <h2>💬 Чат комментариев</h2>
+  
+  <div class="add-comment">
+    <input 
+      type="text"
+      [(ngModel)]="newComment.author"
+      placeholder="Ваше имя"
+      class="author-input"
+    >
+    <textarea
+      [(ngModel)]="newComment.text"
+      placeholder="Напишите комментарий..."
+      rows="3"
+      class="comment-input"
+    ></textarea>
+    <button 
+      (click)="addComment()"
+      [disabled]="!newComment.author.trim() || !newComment.text.trim()"
+    >
+      Отправить
+    </button>
+  </div>
+  
+  <div class="comments-list">
+    <div *ngFor="let comment of comments" class="comment">
+      <div class="comment-header">
+        <strong>{{ comment.author }}</strong>
+        <span class="date">{{ formatDate(comment.date) }}</span>
+        <button class="delete-btn" (click)="deleteComment(comment.id)">✖</button>
+      </div>
+      <p>{{ comment.text }}</p>
+    </div>
+    
+    <div *ngIf="comments.length === 0" class="empty-chat">
+      <p>Нет комментариев. Будьте первым!</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="course-filter">
+  <h3>Фильтр по категориям</h3>
+  <div class="filter-buttons">
+    <button *ngFor="let cat of categories" 
+            (click)="selectCategory(cat)" 
+            [class.active]="activeCategory === cat"
+            class="filter-btn">
+      {{ cat }}
+    </button>
+  </div>
+</div>

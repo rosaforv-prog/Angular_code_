@@ -1,0 +1,35 @@
+<div class="courses-container">
+  <h1>📚 Все курсы по анимации</h1>
+  <p class="subtitle">Выберите свой путь в мире анимации</p>
+  
+  <app-course-filter
+    [categories]="categories"
+    [activeCategory]="activeCategory"
+    (categoryChange)="onCategoryChange($event)">
+  </app-course-filter>
+  
+  <app-course-list 
+    [courses]="filteredCourses" 
+    title="Доступные курсы"
+    (cardClick)="onCourseClick($event)">
+    
+    <div list-actions class="list-actions">
+      <span class="info-badge">Всего курсов: {{ filteredCourses.length }}</span>
+      <span class="info-badge popular-count">
+        Популярных: {{ filteredCourses.filter(c => c.isPopular).length }}
+      </span>
+    </div>
+    
+    <ng-template #customHeader>
+      <div class="custom-header-info">
+        <p>✨ Выберите курс, который подходит именно вам!</p>
+      </div>
+    </ng-template>
+  </app-course-list>
+  
+  <app-course-details [course]="selectedCourse"></app-course-details>
+  
+  <div *ngIf="!selectedCourse" class="select-hint">
+    <p>👆 Нажмите на карточку курса, чтобы увидеть детали</p>
+  </div>
+</div>

@@ -1,0 +1,111 @@
+<div class="about-container" [style.backgroundColor]="aboutBgColor">
+  <h1>🎨 О школе анимации</h1>
+  <p class="subtitle">Превращаем мечты в движущиеся картинки с 2015 года</p>
+  <section class="demo-section">
+    <h2>1. Директива ngFor — список преимуществ</h2>
+    <div class="advantages-grid">
+      <div *ngFor="let item of advantages; let i = index" class="advantage-card">
+        <div class="advantage-icon">{{ item.icon }}</div>
+        <h3>{{ i + 1 }}. {{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>2. Директива ngIf — условное отображение информации</h2>
+    <div class="demo-box">
+      <button (click)="toggleDetails()" class="btn">
+        {{ showDetails ? 'Скрыть' : 'Показать' }} детали школы
+      </button>
+      <div *ngIf="showDetails" class="info-box">
+        <p>🏢 Основана в {{ schoolInfo.founded }} году</p>
+        <p>👨‍🏫 {{ schoolInfo.instructors }} опытных преподавателей</p>
+        <p>📚 {{ schoolInfo.courses }} курсов на выбор</p>
+        <p>🎓 {{ schoolInfo.students }}+ выпускников</p>
+        <p>⭐ Довольны обучением — {{ schoolInfo.satisfaction }}%</p>
+      </div>
+      <div *ngIf="!showDetails" class="info-box hidden">
+        <p>🔒 Нажмите кнопку, чтобы увидеть детали о школе</p>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>3. Директива ngSwitch — переключение разделов</h2>
+    <div class="demo-box">
+      <div class="switch-buttons">
+        <button (click)="changeView('about')" [class.active]="selectedView === 'about'" class="switch-btn">О школе</button>
+        <button (click)="changeView('courses')" [class.active]="selectedView === 'courses'" class="switch-btn">Курсы</button>
+        <button (click)="changeView('team')" [class.active]="selectedView === 'team'" class="switch-btn">Команда</button>
+      </div>
+      <div [ngSwitch]="selectedView" class="switch-content">
+        <div *ngSwitchCase="'about'">
+          <p>📖 Школа анимации — это команда профессионалов, которые обучают искусству анимации с 2015 года.</p>
+          <p>🎯 Наша цель — сделать качественное образование доступным для каждого.</p>
+        </div>
+        <div *ngSwitchCase="'courses'">
+          <ul>
+            <li *ngFor="let course of popularCourses">{{ course.name }} ({{ course.duration }})</li>
+          </ul>
+        </div>
+        <div *ngSwitchCase="'team'">
+          <div *ngFor="let member of team" class="team-member" (click)="selectTeacher(member)">
+            <strong>{{ member.name }}</strong> — {{ member.role }}
+          </div>
+        </div>
+        <div *ngSwitchDefault>
+          <p>Выберите раздел для просмотра информации</p>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="selectedTeacher" class="info-popup">
+      <p>✅ {{ selectedTeacher.name }}: опыт {{ selectedTeacher.experience }}</p>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>4. Директива ngClass — динамические классы</h2>
+    <div class="demo-box">
+      <div class="reviews-grid">
+        <div *ngFor="let review of reviews" [ngClass]="getReviewClasses(review)" class="review-card">
+          <div class="review-header">
+            <span class="review-name">{{ review.name }}</span>
+            <div class="review-rating">
+              <span *ngFor="let star of [1,2,3,4,5]" class="star" [class.filled]="star <= review.rating">★</span>
+            </div>
+          </div>
+          <p>"{{ review.text }}"</p>
+        </div>
+      </div>
+      <button (click)="toggleHighlight()" class="btn">Переключить выделение отзывов</button>
+    </div>
+  </section>
+  <section class="demo-section">
+    <h2>5. Директива ngStyle — динамические стили</h2>
+    <div class="demo-box">
+      <div [ngStyle]="getDemoStyles()" class="style-demo-block">
+        <p>🎨 Это блок с динамическими стилями через ngStyle</p>
+        <button (click)="changeBgColor()" class="btn white-btn">Сменить фон страницы</button>
+      </div>
+    </div>
+  </section>
+  <section class="stats-section">
+    <h2>📊 Наши достижения</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">{{ schoolInfo.founded }}</div>
+        <div class="stat-label">Год основания</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ schoolInfo.students }}+</div>
+        <div class="stat-label">Выпускников</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ schoolInfo.courses }}</div>
+        <div class="stat-label">Активных курсов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ schoolInfo.satisfaction }}%</div>
+        <div class="stat-label">Довольных студентов</div>
+      </div>
+    </div>
+  </section>
+</div>

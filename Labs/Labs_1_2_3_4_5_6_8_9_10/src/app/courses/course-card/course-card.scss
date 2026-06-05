@@ -1,0 +1,97 @@
+.course-card {
+  background: #f9f9f9;
+  padding: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  
+  &.popular {
+    background: #fff3e0;
+    border: 1px solid #ffc107;
+  }
+  
+  &.high-rating {
+    border-left: 4px solid #ffc107;
+  }
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .card-number {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  
+  h3 {
+    margin: 0 0 8px;
+    color: #3f51b5;
+    font-size: 18px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 12px;
+  }
+  
+  .card-info {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .badge {
+    background: #3f51b5;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    
+    &.level {
+      background: #ff9800;
+    }
+  }
+  
+  .price {
+    font-weight: bold;
+    color: #4caf50;
+    font-size: 14px;
+  }
+  
+  .card-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    
+    .star {
+      color: #ddd;
+      font-size: 14px;
+      
+      &.filled {
+        color: #ffc107;
+      }
+    }
+    
+    .rating-value {
+      font-size: 12px;
+      color: #666;
+      margin-left: 4px;
+    }
+  }
+  
+  .popular-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff5722;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+  }
+}

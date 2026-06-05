@@ -1,0 +1,71 @@
+.lifecycle-log {
+  background: #1e1e1e;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  
+  .log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #333;
+    color: white;
+  }
+  
+  .log-content {
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 8px;
+    font-family: monospace;
+    font-size: 12px;
+  }
+  
+  .log-message {
+    display: flex;
+    gap: 12px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #333;
+    
+    .log-time {
+      color: #888;
+      width: 80px;
+    }
+    
+    .log-method {
+      color: #4caf50;
+      width: 180px;
+      font-weight: bold;
+    }
+    
+    .log-desc {
+      color: #ddd;
+      flex: 1;
+    }
+  }
+}
+
+.lifecycle-order {
+  background: #f0f4ff;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+  
+  h4 {
+    margin: 0 0 10px;
+  }
+  
+  ol {
+    margin: 0;
+    padding-left: 20px;
+    
+    li {
+      padding: 4px 0;
+      
+      &.active {
+        color: #3f51b5;
+        font-weight: bold;
+      }
+    }
+  }
+}

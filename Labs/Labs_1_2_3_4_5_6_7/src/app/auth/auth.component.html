@@ -1,0 +1,51 @@
+<div class="auth-container">
+  <h2>🔐 Авторизация</h2>
+  <p class="subtitle">Шаблонная форма (NgModule форма)</p>
+
+  <form #authForm="ngForm" (ngSubmit)="onSubmit(authForm)" class="auth-form">
+    
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="model.email"
+        #email="ngModel"
+        required
+        email
+        class="form-control"
+        [class.is-invalid]="submitted && email.invalid && (email.dirty || email.touched)"
+      >
+      <div *ngIf="submitted && email.invalid && (email.dirty || email.touched)" class="error-message">
+        <span *ngIf="email.errors?.['required']">Email обязателен</span>
+        <span *ngIf="email.errors?.['email']">Введите корректный email</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Пароль *</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="model.password"
+        #password="ngModel"
+        required
+        minlength="6"
+        maxlength="20"
+        class="form-control"
+        [class.is-invalid]="submitted && password.invalid && (password.dirty || password.touched)"
+      >
+      <div *ngIf="submitted && password.invalid && (password.dirty || password.touched)" class="error-message">
+        <span *ngIf="password.errors?.['required']">Пароль обязателен</span>
+        <span *ngIf="password.errors?.['minlength']">Минимум 6 символов</span>
+        <span *ngIf="password.errors?.['maxlength']">Максимум 20 символов</span>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="authForm.invalid">Войти</button>
+
+    <div *ngIf="submitSuccess" class="success-message">✅ Форма успешно отправлена!</div>
+  </form>
+</div>

@@ -1,0 +1,48 @@
+<div class="auth-container">
+  <h2>🔐 Авторизация</h2>
+  <p class="subtitle">Реактивная форма</p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+    
+    <!-- Поле Email -->
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        class="form-control"
+        [class.is-invalid]="submitted && email?.invalid"
+        placeholder="example@mail.com"
+      >
+      <div *ngIf="submitted && email?.invalid" class="error-message">
+        <span *ngIf="email?.errors?.['required']">Email обязателен</span>
+        <span *ngIf="email?.errors?.['email']">Введите корректный email</span>
+      </div>
+    </div>
+
+    <!-- Поле Пароль -->
+    <div class="form-group">
+      <label for="password">Пароль *</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        class="form-control"
+        [class.is-invalid]="submitted && password?.invalid"
+        placeholder="Минимум 6 символов"
+      >
+      <div *ngIf="submitted && password?.invalid" class="error-message">
+        <span *ngIf="password?.errors?.['required']">Пароль обязателен</span>
+        <span *ngIf="password?.errors?.['minlength']">Минимум 6 символов</span>
+        <span *ngIf="password?.errors?.['maxlength']">Максимум 20 символов</span>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Войти</button>
+
+    <div *ngIf="submitSuccess" class="success-message">
+      ✅ Форма успешно отправлена!
+    </div>
+  </form>
+</div>

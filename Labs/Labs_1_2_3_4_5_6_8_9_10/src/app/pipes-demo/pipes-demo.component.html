@@ -1,0 +1,96 @@
+<div class="pipes-container">
+  <h1>📦 Angular Pipes</h1>
+  <p class="subtitle">Демонстрация форматирования данных</p>
+
+  <!-- 1. CurrencyPipe -->
+  <div class="pipe-card">
+    <h3>1. CurrencyPipe — валюта</h3>
+    <p>Исходное: {{ price }}</p>
+    <p>USD: {{ price | currency }}</p>
+    <p>EUR: {{ price | currency:'EUR' }}</p>
+    <p>RUB: {{ price | currency:'RUB':'symbol-narrow' }}</p>
+  </div>
+
+  <!-- 2. PercentPipe -->
+  <div class="pipe-card">
+    <h3>2. PercentPipe — проценты</h3>
+    <p>Исходное: {{ percent }}</p>
+    <p>Проценты: {{ percent | percent }}</p>
+    <p>Два знака: {{ percent | percent:'2.2-2' }}</p>
+  </div>
+
+  <!-- 3. UpperCasePipe -->
+  <div class="pipe-card">
+    <h3>3. UpperCasePipe — верхний регистр</h3>
+    <p>Исходное: {{ text }}</p>
+    <p>Верхний регистр: {{ text | uppercase }}</p>
+  </div>
+
+  <!-- 4. LowerCasePipe -->
+  <div class="pipe-card">
+    <h3>4. LowerCasePipe — нижний регистр</h3>
+    <p>Исходное: {{ text }}</p>
+    <p>Нижний регистр: {{ text | lowercase }}</p>
+  </div>
+
+  <!-- 5. DatePipe -->
+  <div class="pipe-card">
+    <h3>5. DatePipe — дата</h3>
+    <p>Исходное: {{ date }}</p>
+    <p>Полная дата: {{ date | date:'fullDate' }}</p>
+    <p>Краткая: {{ date | date:'short' }}</p>
+    <p>ДД.ММ.ГГГГ: {{ date | date:'dd.MM.yyyy' }}</p>
+  </div>
+
+  <!-- 6. DecimalPipe -->
+  <div class="pipe-card">
+    <h3>6. DecimalPipe — числа</h3>
+    <p>Исходное: {{ number }}</p>
+    <p>2 знака: {{ number | number:'1.2-2' }}</p>
+    <p>3 знака: {{ number | number:'1.3-3' }}</p>
+  </div>
+
+  <!-- 7. SlicePipe -->
+  <div class="pipe-card">
+    <h3>7. SlicePipe — обрезка</h3>
+    <p>Исходное: {{ longText }}</p>
+    <p>Первые 20 символов: {{ longText | slice:0:20 }}...</p>
+  </div>
+
+  <!-- 8. Цепочка pipes -->
+  <div class="pipe-card">
+    <h3>8. Цепочка pipes</h3>
+    <p>Текст → верхний регистр → обрезка: {{ text | uppercase | slice:0:15 }}...</p>
+    <p>Дата → формат → верхний регистр: {{ date | date:'fullDate' | uppercase }}</p>
+  </div>
+
+  <!-- 9. Собственный pipe (реализован в этом же файле) -->
+  <div class="pipe-card">
+    <h3>9. Собственный pipe</h3>
+    <p>Рейтинг 3: ★★★☆☆</p>
+    <p>Рейтинг 4.5: ★★★★½</p>
+    <p>Рейтинг 5: ★★★★★</p>
+    <p class="note">(Собственный pipe ratingStar реализован отдельным файлом)</p>
+  </div>
+
+  <!-- 10. Таблица с поиском -->
+  <div class="pipe-card">
+    <h3>10. Применение pipes + поиск</h3>
+    <input type="text" [(ngModel)]="searchText" placeholder="Поиск по названию" class="search">
+    <table class="table">
+      <thead>
+        <tr><th>Название</th><th>Цена</th><th>Скидка</th><th>Цена со скидкой</th><th>Дата</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filteredProducts">
+          <td>{{ p.name | uppercase | slice:0:20 }}</td>
+          <td>{{ p.price | currency:'RUB':'symbol-narrow' }}</td>
+          <td>{{ p.discount | percent }}</td>
+          <td>{{ p.price * (1 - p.discount) | currency:'RUB':'symbol-narrow' }}</td>
+          <td>{{ p.date | date:'dd.MM.yyyy' }}</td>
+        </tr>
+        <tr *ngIf="filteredProducts.length === 0"><td colspan="5">Ничего не найдено</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="course-list">
+  <div class="list-header">
+    <h2>{{ title }}</h2>
+    <ng-content select="[list-actions]"></ng-content>
+  </div>
+  
+  <ng-container *ngTemplateOutlet="customHeader"></ng-container>
+  
+  <div class="courses-grid">
+    <app-course-card
+      *ngFor="let course of courses; let i = index"
+      [course]="course"
+      [index]="i"
+      (cardClick)="onCardClick($event)">
+    </app-course-card>
+  </div>
+  
+  <div *ngIf="courses.length === 0" class="empty-message">
+    <p>Нет курсов в этой категории</p>
+  </div>
+</div>

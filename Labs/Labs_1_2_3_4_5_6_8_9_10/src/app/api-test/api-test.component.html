@@ -1,0 +1,107 @@
+<div class="api-container">
+  <h1>📦 Работа с сервером API</h1>
+  <p class="subtitle">Получение, добавление и удаление объектов</p>
+
+  <!-- Сообщения об ошибках и успехе -->
+  <div *ngIf="error" class="error-message">
+    ❌ {{ error }}
+    <button (click)="loadObjects()" class="retry-btn">Повторить</button>
+  </div>
+
+  <div *ngIf="successMessage" class="success-message">
+    ✅ {{ successMessage }}
+  </div>
+
+  <!-- Форма добавления -->
+  <div class="form-section">
+    <h2>➕ Добавить новый объект</h2>
+    <div class="form-group">
+      <label for="name">Название *</label>
+      <input
+        id="name"
+        type="text"
+        [(ngModel)]="newObject.name"
+        placeholder="Введите название"
+        class="form-control"
+      >
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="year">Год</label>
+        <input
+          id="year"
+          type="number"
+          [(ngModel)]="newObject.year"
+          placeholder="Год выпуска"
+          class="form-control"
+        >
+      </div>
+      <div class="form-group">
+        <label for="price">Цена</label>
+        <input
+          id="price"
+          type="number"
+          [(ngModel)]="newObject.price"
+          placeholder="Цена"
+          class="form-control"
+        >
+      </div>
+      <div class="form-group">
+        <label for="color">Цвет</label>
+        <input
+          id="color"
+          type="text"
+          [(ngModel)]="newObject.color"
+          placeholder="Цвет"
+          class="form-control"
+        >
+      </div>
+    </div>
+    <button 
+      (click)="addObject()" 
+      [disabled]="submitting || !newObject.name.trim()"
+      class="btn-add"
+    >
+      {{ submitting ? 'Добавление...' : '➕ Добавить' }}
+    </button>
+  </div>
+
+  <!-- Список объектов -->
+  <div class="list-section">
+    <h2>📋 Список объектов</h2>
+    
+    <div *ngIf="loading" class="loading">
+      <p>Загрузка данных...</p>
+    </div>
+
+    <div *ngIf="!loading && objects.length === 0" class="empty">
+      <p>Нет объектов. Добавьте первый!</p>
+    </div>
+
+    <div *ngIf="!loading && objects.length > 0" class="objects-grid">
+      <div *ngFor="let obj of objects" class="object-card">
+        <div class="object-header">
+          <h3>{{ obj.name }}</h3>
+          <button 
+            (click)="deleteObject(obj.id)" 
+            [disabled]="deleteInProgress === obj.id"
+            class="btn-delete"
+          >
+            {{ deleteInProgress === obj.id ? '...' : '🗑️' }}
+          </button>
+        </div>
+        <div class="object-details">
+          <p><strong>ID:</strong> {{ obj.id }}</p>
+          <div *ngIf="obj.data">
+            <p *ngIf="obj.data.year"><strong>Год:</strong> {{ obj.data.year }}</p>
+            <p *ngIf="obj.data.price"><strong>Цена:</strong> {{ obj.data.price }} ₽</p>
+            <p *ngIf="obj.data.color"><strong>Цвет:</strong> {{ obj.data.color }}</p>
+          </div>
+          <div *ngIf="!obj.data" class="no-data">
+            <p>Нет дополнительных данных</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

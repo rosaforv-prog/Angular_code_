@@ -1,0 +1,32 @@
+.course-filter {
+  margin-bottom: 24px;
+  
+  h3 {
+    margin-bottom: 12px;
+    color: #333;
+  }
+  
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .filter-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #e0e0e0;
+    transition: all 0.3s;
+    
+    &.active {
+      background: #3f51b5;
+      color: white;
+    }
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}

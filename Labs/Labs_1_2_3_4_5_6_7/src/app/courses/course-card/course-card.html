@@ -1,0 +1,15 @@
+<div class="course-card" [ngClass]="getCardClasses()" (click)="onCardClick()">
+  <div class="card-number">#{{ index + 1 }}</div>
+  <h3>{{ course.name }}</h3>
+  <p>{{ course.description }}</p>
+  <div class="card-info">
+    <span class="badge">{{ course.duration }}</span>
+    <span class="badge level">{{ course.level }}</span>
+    <span class="price">{{ course.price }} ₽</span>
+  </div>
+  <div class="card-rating">
+    <span *ngFor="let star of [1,2,3,4,5]" class="star" [class.filled]="star <= course.rating">★</span>
+    <span class="rating-value">{{ course.rating }}/5</span>
+  </div>
+  <span *ngIf="course.isPopular" class="popular-tag">🔥 Популярный</span>
+</div>
